@@ -1,0 +1,48 @@
+:root,
+[data-theme='light'] {
+  --bg: #f4f1ea;
+  --surface: #eae5db;
+  --surface-elevated: #fbf9f5;
+  --text-primary: #191816;
+  --text-muted: #7c776e;
+  --border-hairline: rgba(25, 24, 22, 0.09);
+  --border-strong: rgba(25, 24, 22, 0.22);
+  --focus-ring: #191816;
+  --shadow-rest: 0 1px 2px rgba(25, 24, 22, 0.04);
+  --shadow-hover:
+    0 20px 40px -16px rgba(25, 24, 22, 0.22),
+    0 6px 14px -6px rgba(25, 24, 22, 0.1);
+  --shimmer-from: #eae5db;
+  --shimmer-to: #e2dcd0;
+}
+
+[data-theme='dark'] {
+  --bg: #0d0d0c;
+  --surface: #171715;
+  --surface-elevated: #21211e;
+  --text-primary: #edeae4;
+  --text-muted: #7e7b74;
+  --border-hairline: rgba(237, 234, 228, 0.1);
+  --border-strong: rgba(237, 234, 228, 0.24);
+  --focus-ring: #edeae4;
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-hover:
+    0 24px 48px -14px rgba(0, 0, 0, 0.78),
+    0 6px 16px -4px rgba(0, 0, 0, 0.52);
+  --shimmer-from: #171715;
+  --shimmer-to: #1f1f1c;
+}
+
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-theme: 280ms;
+  --duration-hover: 380ms;
+
+  --container-max: 1480px;
+  --gutter-x: clamp(20px, 4vw, 56px);
+  --grid-gap: clamp(16px, 2.4vw, 32px);
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sample-01",
+    "title": "Sample Record I — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-01.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-02",
+    "title": "Sample Record II — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-02.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-03",
+    "title": "Sample Record III — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-03.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-04",
+    "title": "Sample Record IV — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-04.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-05",
+    "title": "Sample Record V — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-05.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-06",
+    "title": "Sample Record VI — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-06.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-07",
+    "title": "Sample Record VII — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-07.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  },
+  {
+    "id": "sample-08",
+    "title": "Sample Record VIII — Replace with your favorite",
+    "artist": "Curated Placeholder",
+    "cover": "./covers/sample-08.svg",
+    "links": {
+      "spotify": "https://open.spotify.com/"
+    },
+    "tags": ["sample"]
+  }
+]
