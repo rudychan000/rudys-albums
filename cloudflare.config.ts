@@ -15,6 +15,7 @@ export default defineConfig({
         id: 'a9d52419-1b4d-41d8-9d1d-3d874fa08a9b',
         name: 'albums-db',
       }),
+      ADMIN_TOKEN: bindings.secret(),
     },
   },
 });

@@ -112,6 +112,10 @@ body {
   cursor: not-allowed;
 }
 
+.control-key {
+  padding: 6px 8px;
+}
+
 .control-grid-icon {
   flex-shrink: 0;
   opacity: 0.85;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
+import { UnlockBar } from './components/UnlockBar';
 import { AddAlbumBar } from './components/AddAlbumBar';
 import { AlbumGrid } from './components/AlbumGrid';
 import type { Theme } from './components/ThemeToggle';
@@ -7,6 +8,7 @@ import type { Album } from './types/album';
 import { siteConfig } from './config/site';
 
 const THEME_STORAGE_KEY = 'rudys-theme';
+const ADMIN_TOKEN_STORAGE_KEY = 'rudys-admin-token';
 
 function getInitialTheme(): Theme {
   if (typeof document !== 'undefined') {
@@ -18,10 +20,20 @@ function getInitialTheme(): Theme {
   return 'light';
 }
 
+function getSavedToken(): string | null {
+  try {
+    return localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const [isUnlockOpen, setIsUnlockOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isReordering, setIsReordering] = useState(false);
   const [isSavingOrder, setIsSavingOrder] = useState(false);
@@ -53,7 +65,27 @@ export function App() {
       }
     }
 
+    async function verifySavedToken() {
+      const saved = getSavedToken();
+      if (!saved) return;
+      try {
+        const res = await fetch('/api/auth/verify', {
+          method: 'POST',
+          headers: { authorization: `Bearer ${saved}` },
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          setAdminToken(saved);
+        } else {
+          localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+        }
+      } catch {
+        // Ignore network errors on background verify
+      }
+    }
+
     loadAlbums();
+    verifySavedToken();
     return () => controller.abort();
   }, []);
 
@@ -61,7 +93,30 @@ export function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const lockEditing = () => {
+    setAdminToken(null);
+    setIsAddOpen(false);
+    setIsReordering(false);
+    setSaveMessage(null);
+    try {
+      localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleUnlocked = (token: string) => {
+    setAdminToken(token);
+    setIsUnlockOpen(false);
+    try {
+      localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   const handleReorder = async (nextAlbums: Album[]) => {
+    if (!adminToken) return;
     const previousAlbums = albums;
     setAlbums(nextAlbums);
     setIsSavingOrder(true);
@@ -70,9 +125,17 @@ export function App() {
     try {
       const res = await fetch('/api/albums/order', {
         method: 'PUT',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${adminToken}`,
+        },
         body: JSON.stringify({ ids: nextAlbums.map((a) => a.id) }),
       });
+      if (res.status === 401) {
+        if (previousAlbums) setAlbums(previousAlbums);
+        lockEditing();
+        return;
+      }
       if (!res.ok) {
         throw new Error(`Save failed (${res.status})`);
       }
@@ -118,24 +181,36 @@ export function App() {
         albumCount={albums ? albums.length : null}
         theme={theme}
         onToggleTheme={toggleTheme}
+        isUnlocked={Boolean(adminToken)}
+        isUnlockOpen={isUnlockOpen}
+        onToggleUnlock={() => setIsUnlockOpen((prev) => !prev)}
+        onLock={lockEditing}
         isAddOpen={isAddOpen}
         onToggleAdd={toggleAdd}
         isReordering={isReordering}
         isSavingOrder={isSavingOrder}
         onToggleReorder={toggleReorder}
-        canEdit={Boolean(albums !== null && !error)}
+        canShowAuth={Boolean(albums !== null && !error)}
       />
-      {isAddOpen && (
-        <AddAlbumBar onAdded={handleAlbumAdded} onClose={() => setIsAddOpen(false)} />
+      {!adminToken && isUnlockOpen && (
+        <UnlockBar onUnlocked={handleUnlocked} onClose={() => setIsUnlockOpen(false)} />
+      )}
+      {adminToken && isAddOpen && (
+        <AddAlbumBar
+          adminToken={adminToken}
+          onAdded={handleAlbumAdded}
+          onUnauthorized={lockEditing}
+          onClose={() => setIsAddOpen(false)}
+        />
       )}
       <AlbumGrid
         albums={albums ?? []}
         loading={albums === null && !error}
         error={error}
-        isReordering={isReordering}
+        isReordering={Boolean(adminToken && isReordering)}
         onReorder={handleReorder}
       />
-      {isReordering && (
+      {adminToken && isReordering && (
         <div className="reorder-floating-bar" role="status" aria-live="polite">
           <span>{saveMessage ?? 'Drag covers to reorder'}</span>
           <button type="button" className="control-pill is-active" onClick={toggleReorder}>

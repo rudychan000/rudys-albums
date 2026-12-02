@@ -5,24 +5,32 @@ interface HeaderProps {
   albumCount: number | null;
   theme: Theme;
   onToggleTheme: () => void;
+  isUnlocked: boolean;
+  isUnlockOpen: boolean;
+  onToggleUnlock: () => void;
+  onLock: () => void;
   isAddOpen: boolean;
   onToggleAdd: () => void;
   isReordering: boolean;
   isSavingOrder: boolean;
   onToggleReorder: () => void;
-  canEdit: boolean;
+  canShowAuth: boolean;
 }
 
 export function Header({
   albumCount,
   theme,
   onToggleTheme,
+  isUnlocked,
+  isUnlockOpen,
+  onToggleUnlock,
+  onLock,
   isAddOpen,
   onToggleAdd,
   isReordering,
   isSavingOrder,
   onToggleReorder,
-  canEdit,
+  canShowAuth,
 }: HeaderProps) {
   const formattedCount = albumCount === null ? '--' : String(albumCount).padStart(2, '0');
 
@@ -36,7 +44,8 @@ export function Header({
         >
           {formattedCount}
         </span>
-        {canEdit && (
+
+        {canShowAuth && isUnlocked && (
           <>
             <button
               type="button"
@@ -72,6 +81,36 @@ export function Header({
             </button>
           </>
         )}
+
+        {canShowAuth && (
+          <button
+            type="button"
+            className={`control-pill control-key ${isUnlockOpen ? 'is-active' : ''}`}
+            onClick={isUnlocked ? onLock : onToggleUnlock}
+            aria-expanded={!isUnlocked ? isUnlockOpen : undefined}
+            aria-controls={!isUnlocked ? 'unlock-bar' : undefined}
+            aria-label={isUnlocked ? 'Lock editing' : 'Unlock editing'}
+            title={isUnlocked ? 'Lock editing' : 'Unlock editing'}
+          >
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="5.5" cy="8" r="3" />
+              <path d="M8.5 8H14.5" />
+              <path d="M12.5 8V10.5" />
+              <path d="M14.5 8V10" />
+            </svg>
+          </button>
+        )}
+
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>

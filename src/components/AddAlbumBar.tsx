@@ -2,11 +2,18 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Album } from '../types/album';
 
 interface AddAlbumBarProps {
+  adminToken: string;
   onAdded: (album: Album) => void;
+  onUnauthorized: () => void;
   onClose: () => void;
 }
 
-export function AddAlbumBar({ onAdded, onClose }: AddAlbumBarProps) {
+export function AddAlbumBar({
+  adminToken,
+  onAdded,
+  onUnauthorized,
+  onClose,
+}: AddAlbumBarProps) {
   const [url, setUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; text: string } | null>(
@@ -37,9 +44,17 @@ export function AddAlbumBar({ onAdded, onClose }: AddAlbumBarProps) {
     try {
       const res = await fetch('/api/albums', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${adminToken}`,
+        },
         body: JSON.stringify({ url: trimmed }),
       });
+
+      if (res.status === 401) {
+        onUnauthorized();
+        return;
+      }
 
       const data = (await res.json()) as { album?: Album; error?: string };
 

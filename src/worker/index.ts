@@ -29,14 +29,47 @@ interface TagSummaryRow {
   count: number;
 }
 
-function jsonResponse(data: unknown, status = 200): Response {
+const MAX_REORDER_IDS = 500;
+
+function jsonResponse(
+  data: unknown,
+  status = 200,
+  cacheControl = 'public, max-age=0, must-revalidate',
+): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'public, max-age=0, must-revalidate',
+      'cache-control': cacheControl,
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'strict-origin-when-cross-origin',
     },
   });
+}
+
+async function verifyPasscode(candidate: string, expected: string | undefined): Promise<boolean> {
+  if (!expected || !candidate) return false;
+  const encoder = new TextEncoder();
+  const [candidateDigest, expectedDigest] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(candidate)),
+    crypto.subtle.digest('SHA-256', encoder.encode(expected)),
+  ]);
+  return crypto.subtle.timingSafeEqual(candidateDigest, expectedDigest);
+}
+
+function extractBearerToken(request: Request): string {
+  const authHeader = request.headers.get('authorization') ?? '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  return match ? match[1].trim() : '';
+}
+
+async function requireAdmin(request: Request): Promise<Response | null> {
+  const token = extractBearerToken(request);
+  const ok = await verifyPasscode(token, env.ADMIN_TOKEN);
+  if (!ok) {
+    return jsonResponse({ error: 'Unauthorized' }, 401, 'no-store');
+  }
+  return null;
 }
 
 async function handleGetAlbums(tagSlug: string | null): Promise<Response> {
@@ -145,7 +178,7 @@ function parseSpotifyAlbumUrl(rawInput: string): { id: string; canonicalUrl: str
     return null;
   }
 
-  if (!parsed.hostname.includes('spotify.com')) {
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'open.spotify.com') {
     return null;
   }
 
@@ -160,7 +193,30 @@ function parseSpotifyAlbumUrl(rawInput: string): { id: string; canonicalUrl: str
   };
 }
 
+async function handleVerifyAuth(request: Request): Promise<Response> {
+  let passcode = extractBearerToken(request);
+  if (!passcode) {
+    try {
+      const body = (await request.json()) as { passcode?: unknown };
+      if (typeof body.passcode === 'string') {
+        passcode = body.passcode;
+      }
+    } catch {
+      // Handled by empty passcode check below
+    }
+  }
+
+  const ok = await verifyPasscode(passcode, env.ADMIN_TOKEN);
+  if (!ok) {
+    return jsonResponse({ error: 'Incorrect passcode.' }, 401, 'no-store');
+  }
+  return jsonResponse({ ok: true }, 200, 'no-store');
+}
+
 async function handleCreateAlbum(request: Request): Promise<Response> {
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
+
   let body: { url?: unknown };
   try {
     body = (await request.json()) as { url?: unknown };
@@ -271,20 +327,27 @@ async function handleCreateAlbum(request: Request): Promise<Response> {
 }
 
 async function handleUpdateOrder(request: Request): Promise<Response> {
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
+
   let body: { ids?: unknown };
   try {
     body = (await request.json()) as { ids?: unknown };
   } catch {
-    return jsonResponse({ error: 'Invalid JSON body' }, 400);
+    return jsonResponse({ error: 'Invalid JSON body' }, 400, 'no-store');
   }
 
-  if (!Array.isArray(body.ids) || body.ids.length === 0) {
-    return jsonResponse({ error: 'ids must be a non-empty array' }, 400);
+  if (!Array.isArray(body.ids) || body.ids.length === 0 || body.ids.length > MAX_REORDER_IDS) {
+    return jsonResponse(
+      { error: `ids must contain between 1 and ${MAX_REORDER_IDS} items` },
+      400,
+      'no-store',
+    );
   }
 
   const ids = body.ids.filter((id): id is string => typeof id === 'string' && id.length > 0);
-  if (ids.length !== body.ids.length) {
-    return jsonResponse({ error: 'All ids must be non-empty strings' }, 400);
+  if (ids.length !== body.ids.length || new Set(ids).size !== ids.length) {
+    return jsonResponse({ error: 'All ids must be unique non-empty strings' }, 400, 'no-store');
   }
 
   const statements = ids.map((id, index) =>
@@ -292,7 +355,7 @@ async function handleUpdateOrder(request: Request): Promise<Response> {
   );
 
   await env.DB.batch(statements);
-  return jsonResponse({ ok: true, count: ids.length });
+  return jsonResponse({ ok: true, count: ids.length }, 200, 'no-store');
 }
 
 export default {
@@ -302,6 +365,10 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/albums') {
       const tagSlug = url.searchParams.get('tag');
       return handleGetAlbums(tagSlug);
+    }
+
+    if (request.method === 'POST' && url.pathname === '/api/auth/verify') {
+      return handleVerifyAuth(request);
     }
 
     if (request.method === 'POST' && url.pathname === '/api/albums') {
