@@ -1,82 +1,541 @@
 [
   {
-    "id": "sample-01",
-    "title": "Sample Record I — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-01.svg",
+    "id": "1PP7A4sYyjzPFfSENl5qsr",
+    "title": "我們就是這樣長大的",
+    "artist": "Tat Ming Pair",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739c0e7c50c967adadf6622185",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/1PP7A4sYyjzPFfSENl5qsr"
     },
-    "tags": ["sample"]
+    "year": 1988,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-02",
-    "title": "Sample Record II — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-02.svg",
+    "id": "60KW2JopejbwIqJal1AiFO",
+    "title": "末日遺緒",
+    "artist": "Bobby Chen",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f0b20f8f9b0763c9590ee315",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/60KW2JopejbwIqJal1AiFO"
     },
-    "tags": ["sample"]
+    "year": 2020,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-03",
-    "title": "Sample Record III — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-03.svg",
+    "id": "34Sh6TOqfsrPSeXPBRGRAM",
+    "title": "The Boys of Dungeon Lane",
+    "artist": "Paul McCartney",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b77687e2af1718917b805977",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/34Sh6TOqfsrPSeXPBRGRAM"
     },
-    "tags": ["sample"]
+    "year": 2026,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-04",
-    "title": "Sample Record IV — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-04.svg",
+    "id": "6llCMUZqfZr8NAIcG6cKiK",
+    "title": "今晚可能好大風 (Live)",
+    "artist": "my little airport",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733dd254924bd74ef35eccb319",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/6llCMUZqfZr8NAIcG6cKiK"
     },
-    "tags": ["sample"]
+    "year": 2025,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-05",
-    "title": "Sample Record V — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-05.svg",
+    "id": "03QSSHxD3w1LYR0VyJqo3A",
+    "title": "Ya Tung",
+    "artist": "Chang Ya Tung",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273630694d7269b7e1ec9b6f36d",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/03QSSHxD3w1LYR0VyJqo3A"
     },
-    "tags": ["sample"]
+    "year": 1998,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-06",
-    "title": "Sample Record VI — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-06.svg",
+    "id": "3ly9T2L4pqTZijFgQssd3x",
+    "title": "Different Class",
+    "artist": "Pulp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fd952bece8f049dbcd7df93f",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/3ly9T2L4pqTZijFgQssd3x"
     },
-    "tags": ["sample"]
+    "year": 1995,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-07",
-    "title": "Sample Record VII — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-07.svg",
+    "id": "2mVpSZrllFAWhOgCoyz8ow",
+    "title": "Shadows in the Night",
+    "artist": "Bob Dylan",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e73c35fc7e8ba2d9ddb0c8d9",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/2mVpSZrllFAWhOgCoyz8ow"
     },
-    "tags": ["sample"]
+    "year": 2015,
+    "addedAt": "2026-12-03"
   },
   {
-    "id": "sample-08",
-    "title": "Sample Record VIII — Replace with your favorite",
-    "artist": "Curated Placeholder",
-    "cover": "./covers/sample-08.svg",
+    "id": "44VxbAytHpVi3Rq8hRhild",
+    "title": "Tea For The Tillerman (Remastered 2020)",
+    "artist": "Yusuf / Cat Stevens",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e7248738c2f7ce3b5584b15d",
     "links": {
-      "spotify": "https://open.spotify.com/"
+      "spotify": "https://open.spotify.com/album/44VxbAytHpVi3Rq8hRhild"
     },
-    "tags": ["sample"]
+    "year": 1970,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "1at99XgjdjaKVcQajGq3G1",
+    "title": "Where Are You? (Remastered / Expanded Edition)",
+    "artist": "Frank Sinatra",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27313db2c9c7d2355ac026f3fd7",
+    "links": {
+      "spotify": "https://open.spotify.com/album/1at99XgjdjaKVcQajGq3G1"
+    },
+    "year": 1957,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6EcqWi6PA9CbvtulGbEsPN",
+    "title": "Songs Of Leonard Cohen",
+    "artist": "Leonard Cohen",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273456d608be39a97751dd39e2d",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6EcqWi6PA9CbvtulGbEsPN"
+    },
+    "year": 1967,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "4XI8r5L0ewd7VMsF64YcIl",
+    "title": "Nancy & Lee",
+    "artist": "Nancy Sinatra",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730ce2ddbce9fbc378b5d8d4b0",
+    "links": {
+      "spotify": "https://open.spotify.com/album/4XI8r5L0ewd7VMsF64YcIl"
+    },
+    "year": 1968,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "20oWvCwLFujLu6s9rV5Ky1",
+    "title": "萬歲萬歲萬萬歲演唱會97\"",
+    "artist": "Tat Ming Pair",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273841584d7c0cd1a2d9b686d7e",
+    "links": {
+      "spotify": "https://open.spotify.com/album/20oWvCwLFujLu6s9rV5Ky1"
+    },
+    "year": 1997,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "0qCSqgWj7GRJJCwa0wAePN",
+    "title": "勁歌金曲大雀局",
+    "artist": "AMK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731d011860dfa7f2aeef98acb0",
+    "links": {
+      "spotify": "https://open.spotify.com/album/0qCSqgWj7GRJJCwa0wAePN"
+    },
+    "year": 1996,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "4LH4d3cOWNNsVw41Gqt2kv",
+    "title": "The Dark Side of the Moon",
+    "artist": "Pink Floyd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db216ca805faf5fe35df4ee6",
+    "links": {
+      "spotify": "https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv"
+    },
+    "year": 1973,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7ALLotqAN9o72KeBEPGB1X",
+    "title": "你還愛我嗎？",
+    "artist": "Tat Ming Pair",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273606fb0798f41113665f8696c",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7ALLotqAN9o72KeBEPGB1X"
+    },
+    "year": 1988,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "257oomaawruFknt5wYCPDh",
+    "title": "Band On The Run",
+    "artist": "Paul McCartney",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273be7a3a1e2d663eea2918e5a3",
+    "links": {
+      "spotify": "https://open.spotify.com/album/257oomaawruFknt5wYCPDh"
+    },
+    "year": 1973,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "3dFrEW2jypJBELFs9EqSfo",
+    "title": "近人可讀",
+    "artist": "寸鐵",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273faa142bfec8ae2cd0a8bface",
+    "links": {
+      "spotify": "https://open.spotify.com/album/3dFrEW2jypJBELFs9EqSfo"
+    },
+    "year": 2020,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5IhBwGYrQotmDvfLcdIj8R",
+    "title": "Disco Elysium",
+    "artist": "Sea Power",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27362ee8d315dabd024eedf1a82",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5IhBwGYrQotmDvfLcdIj8R"
+    },
+    "year": 2020,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5knXKfSRGGwDnlRz8mQITb",
+    "title": "断絶 (Remastered 2018)",
+    "artist": "Yosui Inoue",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730011aab38f8dc25f7edbd261",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5knXKfSRGGwDnlRz8mQITb"
+    },
+    "year": 1972,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7hhhZ2apbHb5XZj2sXY2FU",
+    "title": "時間",
+    "artist": "betcover!!",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a05602ee5ccec8ee2308a500",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7hhhZ2apbHb5XZj2sXY2FU"
+    },
+    "year": 2021,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5ZcMrEsJNunXA0dzbvnqtf",
+    "title": "魔鬼的情詩",
+    "artist": "Bobby Chen",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c16c1ae3ace5de6451c7a8a1",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5ZcMrEsJNunXA0dzbvnqtf"
+    },
+    "year": 1994,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "1FWNBZEdVT4yxTvCYkShEY",
+    "title": "望鄉",
+    "artist": "Bobby Chen",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733b05c238dc3f69db1bc63858",
+    "links": {
+      "spotify": "https://open.spotify.com/album/1FWNBZEdVT4yxTvCYkShEY"
+    },
+    "year": 2023,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5Dbax7G8SWrP9xyzkOvy2F",
+    "title": "The Wall",
+    "artist": "Pink Floyd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b694e89ba937dd2631ff584c",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5Dbax7G8SWrP9xyzkOvy2F"
+    },
+    "year": 1979,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "31hPWux7cmgsYJedDFdCNP",
+    "title": "イン・ザ・グルーヴ",
+    "artist": "Jiro Inagaki and His Soul Media",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27329b8c83f66ed6913f5ec2514",
+    "links": {
+      "spotify": "https://open.spotify.com/album/31hPWux7cmgsYJedDFdCNP"
+    },
+    "year": 1973,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6YY7swm48AlHygNAnSAAtw",
+    "title": "TASTE OF TEARS (Live)",
+    "artist": "my little airport",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737c284b01705905d95b10d99c",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6YY7swm48AlHygNAnSAAtw"
+    },
+    "year": 2020,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6ZOZeusLIlHMy52JxwsWhY",
+    "title": "神的遊戲",
+    "artist": "Deserts Chang",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731c6ac8225fdc5060d21b41fb",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6ZOZeusLIlHMy52JxwsWhY"
+    },
+    "year": 2012,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7igO6sx0vVHEzo0xuDmRZA",
+    "title": "親愛的...我還不知道",
+    "artist": "Deserts Chang",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27355e5e2486da4de6aad3c55de",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7igO6sx0vVHEzo0xuDmRZA"
+    },
+    "year": 2007,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "1kyb5tomEXcA106V57puFW",
+    "title": "Strangers In The Night (Expanded Edition)",
+    "artist": "Frank Sinatra",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27350bb7ca1fe7e98df87ce41d9",
+    "links": {
+      "spotify": "https://open.spotify.com/album/1kyb5tomEXcA106V57puFW"
+    },
+    "year": 1966,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6ValxpcsrkQP2ugCU2Kxwy",
+    "title": "冀西南林路行",
+    "artist": "万能青年旅店",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739a3446ba8c977f0efa3657f8",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6ValxpcsrkQP2ugCU2Kxwy"
+    },
+    "year": 2020,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "0bCAjiUamIFqKJsekOYuRw",
+    "title": "Wish You Were Here",
+    "artist": "Pink Floyd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273828e52cfb7bf22869349799e",
+    "links": {
+      "spotify": "https://open.spotify.com/album/0bCAjiUamIFqKJsekOYuRw"
+    },
+    "year": 1975,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7qj6lZyChZxDGAqzTArHHQ",
+    "title": "An American Prayer",
+    "artist": "The Doors",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735ff547366ddaa4cd104388b9",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7qj6lZyChZxDGAqzTArHHQ"
+    },
+    "year": 1978,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6bGa4Ox4GI6WAdsLbrR0bw",
+    "title": "Strange Days (50th Anniversary Expanded Edition) [2017 Remaster]",
+    "artist": "The Doors",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27304521a139cc9b956a83dace6",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6bGa4Ox4GI6WAdsLbrR0bw"
+    },
+    "year": 2017,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "2jKU88BpCOZchvwIDaYLOs",
+    "title": "The Doors (50th Anniversary Deluxe Edition)",
+    "artist": "The Doors",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734899caaa9537aa9ae7f11d95",
+    "links": {
+      "spotify": "https://open.spotify.com/album/2jKU88BpCOZchvwIDaYLOs"
+    },
+    "year": 2017,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "2L82g2rqAlNBcADFzayJBU",
+    "title": "My Love Is Cool",
+    "artist": "Wolf Alice",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731355ee57ae4c00720f7dacee",
+    "links": {
+      "spotify": "https://open.spotify.com/album/2L82g2rqAlNBcADFzayJBU"
+    },
+    "year": 2015,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7Mn6FjNopuROYZLIN91hhe",
+    "title": "Visions Of A Life",
+    "artist": "Wolf Alice",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273204a933db2307265044f4e5d",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7Mn6FjNopuROYZLIN91hhe"
+    },
+    "year": 2017,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5OA4jQECUbV3nhZlXnXwmL",
+    "title": "請讓我回家",
+    "artist": "AMK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a04b9140822dc543064a2564",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5OA4jQECUbV3nhZlXnXwmL"
+    },
+    "year": 1995,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "5Y0p2XCgRRIjna91aQE8q7",
+    "title": "The Queen Is Dead",
+    "artist": "The Smiths",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736236778a208a15eb71079601",
+    "links": {
+      "spotify": "https://open.spotify.com/album/5Y0p2XCgRRIjna91aQE8q7"
+    },
+    "year": 1986,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "7jfexk2w5aDI25njkN0UGg",
+    "title": "Strangeways, Here We Come",
+    "artist": "The Smiths",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273be214add20a20c3f9a3545a0",
+    "links": {
+      "spotify": "https://open.spotify.com/album/7jfexk2w5aDI25njkN0UGg"
+    },
+    "year": 1987,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "3b2FOPza0MS4wgHi0lrNdW",
+    "title": "孤獨的人是可恥的",
+    "artist": "張楚",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27328a4d3a44b3ae2fdf18dbd67",
+    "links": {
+      "spotify": "https://open.spotify.com/album/3b2FOPza0MS4wgHi0lrNdW"
+    },
+    "year": 1994,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6FCzvataOZh68j8OKzOt9a",
+    "title": "London Calling (Remastered)",
+    "artist": "The Clash",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273628103d0e62602f00408345d",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6FCzvataOZh68j8OKzOt9a"
+    },
+    "year": 1979,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "3OlT3zr0bvzYYg2Dwn6Fkx",
+    "title": "Let Love In (2011 Remaster)",
+    "artist": "Nick Cave & The Bad Seeds",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27399249d4ab96f4760017c40ae",
+    "links": {
+      "spotify": "https://open.spotify.com/album/3OlT3zr0bvzYYg2Dwn6Fkx"
+    },
+    "year": 1994,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "6i5BAZglY52p3gCm6d8z1w",
+    "title": "Suede",
+    "artist": "Suede",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b73ce986ba95f523678f0acf",
+    "links": {
+      "spotify": "https://open.spotify.com/album/6i5BAZglY52p3gCm6d8z1w"
+    },
+    "year": 1993,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "0geoqHdXRHnEPOF3FXQ94n",
+    "title": "成長小說",
+    "artist": "Hiperson",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bba73e14644713024712cb8f",
+    "links": {
+      "spotify": "https://open.spotify.com/album/0geoqHdXRHnEPOF3FXQ94n"
+    },
+    "year": 2020,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "00eiw4KOJZ7eC3NBEpmH4C",
+    "title": "Use Your Illusion II",
+    "artist": "Guns N' Roses",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27392d21aef6c0d288cc4c05973",
+    "links": {
+      "spotify": "https://open.spotify.com/album/00eiw4KOJZ7eC3NBEpmH4C"
+    },
+    "year": 1991,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "55RhFRyQFihIyGf61MgcfV",
+    "title": "Mellon Collie And The Infinite Sadness (Deluxe Edition)",
+    "artist": "The Smashing Pumpkins",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273431ac6e6f393acf475730ec6",
+    "links": {
+      "spotify": "https://open.spotify.com/album/55RhFRyQFihIyGf61MgcfV"
+    },
+    "year": 1995,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "3jeTB3j3QmUs8SPIVleHtU",
+    "title": "You Want It Darker",
+    "artist": "Leonard Cohen",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e2372944b7227d7a3f76da6a",
+    "links": {
+      "spotify": "https://open.spotify.com/album/3jeTB3j3QmUs8SPIVleHtU"
+    },
+    "year": 2016,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "2NCtCObbmJoJnplsR5mLAl",
+    "title": "Sinatra/Basie: The Complete Reprise Studio Recordings",
+    "artist": "Frank Sinatra",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cb81eb3c1238c60f2bbfd3b5",
+    "links": {
+      "spotify": "https://open.spotify.com/album/2NCtCObbmJoJnplsR5mLAl"
+    },
+    "year": 1962,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "1GomeTWsOI2QTVLVCZJiGm",
+    "title": "屋顶上的猫",
+    "artist": "七八点",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733ce495fea356a863878dea4f",
+    "links": {
+      "spotify": "https://open.spotify.com/album/1GomeTWsOI2QTVLVCZJiGm"
+    },
+    "year": 2008,
+    "addedAt": "2026-12-03"
+  },
+  {
+    "id": "3V7utRu5yopmeDqbmTQPmo",
+    "title": "丝绒公路",
+    "artist": "木玛",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273015a3c29e68a5ea62f1970f8",
+    "links": {
+      "spotify": "https://open.spotify.com/album/3V7utRu5yopmeDqbmTQPmo"
+    },
+    "year": 2007,
+    "addedAt": "2026-12-03"
   }
 ]
