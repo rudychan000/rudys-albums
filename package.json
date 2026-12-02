@@ -4,10 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "cf dev",
+    "build": "tsc -b && cf build",
     "preview": "vite preview",
-    "deploy": "npm run build && cf deploy ./dist",
+    "deploy": "tsc -b && cf deploy",
+    "types": "cf workers types",
+    "db:migrate": "cf d1 migrations apply a9d52419-1b4d-41d8-9d1d-3d874fa08a9b",
+    "db:migrate:local": "cf d1 migrations apply a9d52419-1b4d-41d8-9d1d-3d874fa08a9b --local",
+    "db:sync": "node scripts/sync-d1.mjs",
+    "db:sync:local": "node scripts/sync-d1.mjs --local",
     "add-album": "node scripts/add-album.mjs"
   },
   "dependencies": {
@@ -15,10 +20,12 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.8",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.0.0-rc.7",
     "typescript": "~5.7.2",
-    "vite": "^6.0.11"
+    "vite": "^8.4.1"
   }
 }

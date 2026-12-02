@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { cloudflare } from '@cloudflare/vite-plugin';
 
 export default defineConfig({
-  plugins: [react()],
-  // Relative base ensures seamless deployment on Cloudflare Pages, Vercel, Netlify, or GitHub Pages subpaths
-  base: './',
+  plugins: [react(), cloudflare()],
 });
