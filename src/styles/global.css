@@ -53,7 +53,9 @@ body {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 12px;
 }
 
 .album-count {
@@ -105,9 +107,72 @@ body {
   outline-offset: 3px;
 }
 
+.control-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .control-grid-icon {
   flex-shrink: 0;
   opacity: 0.85;
+}
+
+/* Add Album Bar */
+.add-album-bar {
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+  padding: 12px 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  background-color: var(--surface);
+}
+
+.add-album-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-album-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  appearance: none;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  transition: border-color var(--duration-theme) var(--ease-gallery);
+}
+
+.add-album-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-album-input:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}
+
+.add-album-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-album-feedback {
+  margin: 8px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.add-album-feedback.is-error {
+  color: #b84a39;
 }
 
 .theme-dot {

@@ -5,20 +5,24 @@ interface HeaderProps {
   albumCount: number | null;
   theme: Theme;
   onToggleTheme: () => void;
+  isAddOpen: boolean;
+  onToggleAdd: () => void;
   isReordering: boolean;
   isSavingOrder: boolean;
   onToggleReorder: () => void;
-  canReorder: boolean;
+  canEdit: boolean;
 }
 
 export function Header({
   albumCount,
   theme,
   onToggleTheme,
+  isAddOpen,
+  onToggleAdd,
   isReordering,
   isSavingOrder,
   onToggleReorder,
-  canReorder,
+  canEdit,
 }: HeaderProps) {
   const formattedCount = albumCount === null ? '--' : String(albumCount).padStart(2, '0');
 
@@ -32,29 +36,41 @@ export function Header({
         >
           {formattedCount}
         </span>
-        {canReorder && (
-          <button
-            type="button"
-            className={`control-pill ${isReordering ? 'is-active' : ''}`}
-            onClick={onToggleReorder}
-            aria-pressed={isReordering}
-            aria-label={isReordering ? 'Exit reorder mode' : 'Enter reorder mode'}
-          >
-            <svg
-              className="control-grid-icon"
-              width="9"
-              height="9"
-              viewBox="0 0 9 9"
-              fill="currentColor"
-              aria-hidden="true"
+        {canEdit && (
+          <>
+            <button
+              type="button"
+              className={`control-pill ${isAddOpen ? 'is-active' : ''}`}
+              onClick={onToggleAdd}
+              aria-expanded={isAddOpen}
+              aria-controls="add-album-bar"
             >
-              <rect x="0" y="0" width="3.5" height="3.5" rx="0.6" />
-              <rect x="5.5" y="0" width="3.5" height="3.5" rx="0.6" />
-              <rect x="0" y="5.5" width="3.5" height="3.5" rx="0.6" />
-              <rect x="5.5" y="5.5" width="3.5" height="3.5" rx="0.6" />
-            </svg>
-            <span>{isReordering ? (isSavingOrder ? 'Saving' : 'Done') : 'Order'}</span>
-          </button>
+              <span aria-hidden="true">+</span>
+              <span>Add</span>
+            </button>
+            <button
+              type="button"
+              className={`control-pill ${isReordering ? 'is-active' : ''}`}
+              onClick={onToggleReorder}
+              aria-pressed={isReordering}
+              aria-label={isReordering ? 'Exit reorder mode' : 'Enter reorder mode'}
+            >
+              <svg
+                className="control-grid-icon"
+                width="9"
+                height="9"
+                viewBox="0 0 9 9"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <rect x="0" y="0" width="3.5" height="3.5" rx="0.6" />
+                <rect x="5.5" y="0" width="3.5" height="3.5" rx="0.6" />
+                <rect x="0" y="5.5" width="3.5" height="3.5" rx="0.6" />
+                <rect x="5.5" y="5.5" width="3.5" height="3.5" rx="0.6" />
+              </svg>
+              <span>{isReordering ? (isSavingOrder ? 'Saving' : 'Done') : 'Order'}</span>
+            </button>
+          </>
         )}
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>

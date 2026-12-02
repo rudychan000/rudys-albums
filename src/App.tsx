@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
+import { AddAlbumBar } from './components/AddAlbumBar';
 import { AlbumGrid } from './components/AlbumGrid';
 import type { Theme } from './components/ThemeToggle';
 import type { Album } from './types/album';
@@ -21,6 +22,7 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isAddOpen, setIsAddOpen] = useState(false);
   const [isReordering, setIsReordering] = useState(false);
   const [isSavingOrder, setIsSavingOrder] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -87,9 +89,27 @@ export function App() {
 
   const toggleReorder = () => {
     setIsReordering((prev) => {
-      if (prev) setSaveMessage(null);
+      if (prev) {
+        setSaveMessage(null);
+      } else {
+        setIsAddOpen(false);
+      }
       return !prev;
     });
+  };
+
+  const toggleAdd = () => {
+    setIsAddOpen((prev) => {
+      if (!prev) {
+        setIsReordering(false);
+        setSaveMessage(null);
+      }
+      return !prev;
+    });
+  };
+
+  const handleAlbumAdded = (album: Album) => {
+    setAlbums((prev) => (prev ? [album, ...prev] : [album]));
   };
 
   return (
@@ -98,11 +118,16 @@ export function App() {
         albumCount={albums ? albums.length : null}
         theme={theme}
         onToggleTheme={toggleTheme}
+        isAddOpen={isAddOpen}
+        onToggleAdd={toggleAdd}
         isReordering={isReordering}
         isSavingOrder={isSavingOrder}
         onToggleReorder={toggleReorder}
-        canReorder={Boolean(albums && albums.length > 1 && !error)}
+        canEdit={Boolean(albums !== null && !error)}
       />
+      {isAddOpen && (
+        <AddAlbumBar onAdded={handleAlbumAdded} onClose={() => setIsAddOpen(false)} />
+      )}
       <AlbumGrid
         albums={albums ?? []}
         loading={albums === null && !error}

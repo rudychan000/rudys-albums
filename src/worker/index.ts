@@ -110,6 +110,166 @@ async function handleGetTags(): Promise<Response> {
   return jsonResponse({ tags: res.results ?? [] });
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function extractMetaContent(html: string, propertyName: string): string {
+  const pattern = new RegExp(
+    `<meta\\s+(?:property|name)="${propertyName}"\\s+content="([^"]*)"`,
+    'i',
+  );
+  const match = html.match(pattern);
+  return match ? decodeHtmlEntities(match[1]) : '';
+}
+
+function parseSpotifyAlbumUrl(rawInput: string): { id: string; canonicalUrl: string } | null {
+  const trimmed = rawInput.trim();
+  const uriMatch = trimmed.match(/^spotify:album:([a-zA-Z0-9]+)$/);
+  if (uriMatch) {
+    return {
+      id: uriMatch[1],
+      canonicalUrl: `https://open.spotify.com/album/${uriMatch[1]}`,
+    };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  if (!parsed.hostname.includes('spotify.com')) {
+    return null;
+  }
+
+  const pathMatch = parsed.pathname.match(/\/album\/([a-zA-Z0-9]+)/);
+  if (!pathMatch) {
+    return null;
+  }
+
+  return {
+    id: pathMatch[1],
+    canonicalUrl: `https://open.spotify.com/album/${pathMatch[1]}`,
+  };
+}
+
+async function handleCreateAlbum(request: Request): Promise<Response> {
+  let body: { url?: unknown };
+  try {
+    body = (await request.json()) as { url?: unknown };
+  } catch {
+    return jsonResponse({ error: 'Invalid JSON body' }, 400);
+  }
+
+  if (typeof body.url !== 'string' || !body.url.trim()) {
+    return jsonResponse({ error: 'Please enter a Spotify album link.' }, 400);
+  }
+
+  const parsed = parseSpotifyAlbumUrl(body.url);
+  if (!parsed) {
+    return jsonResponse({ error: 'Please enter a valid Spotify album URL (/album/...).' }, 400);
+  }
+
+  const existing = await env.DB.prepare('SELECT id, title FROM albums WHERE id = ?')
+    .bind(parsed.id)
+    .first<{ id: string; title: string }>();
+
+  if (existing) {
+    return jsonResponse(
+      { error: `Already on your wall: ${existing.title}` },
+      409,
+    );
+  }
+
+  const oembedEndpoint = `https://open.spotify.com/oembed?url=${encodeURIComponent(parsed.canonicalUrl)}`;
+  const [oembedResult, pageResult] = await Promise.allSettled([
+    fetch(oembedEndpoint),
+    fetch(parsed.canonicalUrl, { headers: { 'user-agent': 'Mozilla/5.0' } }),
+  ]);
+
+  if (oembedResult.status !== 'fulfilled' || !oembedResult.value.ok) {
+    return jsonResponse({ error: 'Could not fetch album details from Spotify.' }, 502);
+  }
+
+  const oembed = (await oembedResult.value.json()) as {
+    title?: string;
+    thumbnail_url?: string;
+  };
+
+  let html = '';
+  if (pageResult.status === 'fulfilled' && pageResult.value.ok) {
+    html = await pageResult.value.text();
+  }
+
+  const ogImage = html ? extractMetaContent(html, 'og:image') : '';
+  const ogDesc = html ? extractMetaContent(html, 'og:description') : '';
+  const ogTitle = html ? extractMetaContent(html, 'og:title') : '';
+
+  let artist = '';
+  let year: number | null = null;
+  if (ogDesc) {
+    const parts = ogDesc.split('·').map((part) => part.trim());
+    if (parts[0]) artist = parts[0];
+    const yearPart = parts.find((part) => /^\d{4}$/.test(part));
+    if (yearPart) year = Number(yearPart);
+  }
+
+  if (!artist && ogTitle) {
+    const byMatch = ogTitle.match(
+      /-\s*(?:Album|EP|Single|Compilation)\s+by\s+(.+?)\s*\|\s*Spotify/i,
+    );
+    if (byMatch) artist = byMatch[1].trim();
+  }
+
+  let cover = ogImage || oembed.thumbnail_url || '';
+  if (cover.includes('ab67616d00001e02')) {
+    cover = cover.replace('ab67616d00001e02', 'ab67616d0000b273');
+  }
+
+  if (!cover) {
+    return jsonResponse({ error: 'Spotify did not return a cover image for this album.' }, 502);
+  }
+
+  const title = oembed.title?.trim() || 'Untitled Album';
+  const finalArtist = artist || 'Unknown Artist';
+  const addedAt = new Date().toISOString().slice(0, 10);
+
+  const minRow = await env.DB.prepare(
+    'SELECT COALESCE(MIN(sort_order), 1) - 1 AS next_order FROM albums',
+  ).first<{ next_order: number }>();
+  const sortOrder = minRow?.next_order ?? 0;
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO albums (id, title, artist, cover_url, year, note, sort_order, added_at)
+       VALUES (?, ?, ?, ?, ?, NULL, ?, ?)`,
+    ).bind(parsed.id, title, finalArtist, cover, year, sortOrder, addedAt),
+    env.DB.prepare(
+      `INSERT INTO album_links (album_id, platform, url)
+       VALUES (?, 'spotify', ?)`,
+    ).bind(parsed.id, parsed.canonicalUrl),
+  ]);
+
+  const album: Album = {
+    id: parsed.id,
+    title,
+    artist: finalArtist,
+    cover,
+    links: { spotify: parsed.canonicalUrl },
+    ...(year !== null ? { year } : {}),
+    addedAt,
+  };
+
+  return jsonResponse({ album }, 201);
+}
+
 async function handleUpdateOrder(request: Request): Promise<Response> {
   let body: { ids?: unknown };
   try {
@@ -142,6 +302,10 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/albums') {
       const tagSlug = url.searchParams.get('tag');
       return handleGetAlbums(tagSlug);
+    }
+
+    if (request.method === 'POST' && url.pathname === '/api/albums') {
+      return handleCreateAlbum(request);
     }
 
     if (request.method === 'PUT' && url.pathname === '/api/albums/order') {
