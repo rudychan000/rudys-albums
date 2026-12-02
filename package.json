@@ -1,5 +1,5 @@
 {
-  "name": "rudys-albums",
+  "name": "albums",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "deploy": "npm run build && cf deploy ./dist",
     "add-album": "node scripts/add-album.mjs"
   },
   "dependencies": {
