@@ -21,6 +21,9 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [albums, setAlbums] = useState<Album[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isReordering, setIsReordering] = useState(false);
+  const [isSavingOrder, setIsSavingOrder] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -56,14 +59,65 @@ export function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const handleReorder = async (nextAlbums: Album[]) => {
+    const previousAlbums = albums;
+    setAlbums(nextAlbums);
+    setIsSavingOrder(true);
+    setSaveMessage('Saving');
+
+    try {
+      const res = await fetch('/api/albums/order', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ids: nextAlbums.map((a) => a.id) }),
+      });
+      if (!res.ok) {
+        throw new Error(`Save failed (${res.status})`);
+      }
+      setSaveMessage('Saved');
+    } catch {
+      if (previousAlbums) {
+        setAlbums(previousAlbums);
+      }
+      setSaveMessage('Save failed');
+    } finally {
+      setIsSavingOrder(false);
+    }
+  };
+
+  const toggleReorder = () => {
+    setIsReordering((prev) => {
+      if (prev) setSaveMessage(null);
+      return !prev;
+    });
+  };
+
   return (
     <div className="page-shell">
       <Header
         albumCount={albums ? albums.length : null}
         theme={theme}
         onToggleTheme={toggleTheme}
+        isReordering={isReordering}
+        isSavingOrder={isSavingOrder}
+        onToggleReorder={toggleReorder}
+        canReorder={Boolean(albums && albums.length > 1 && !error)}
       />
-      <AlbumGrid albums={albums ?? []} loading={albums === null && !error} error={error} />
+      <AlbumGrid
+        albums={albums ?? []}
+        loading={albums === null && !error}
+        error={error}
+        isReordering={isReordering}
+        onReorder={handleReorder}
+      />
+      {isReordering && (
+        <div className="reorder-floating-bar" role="status" aria-live="polite">
+          <span>{saveMessage ?? 'Drag covers to reorder'}</span>
+          <button type="button" className="control-pill is-active" onClick={toggleReorder}>
+            Done
+          </button>
+        </div>
+      )}
       <footer className="site-footer">
         <span>{siteConfig.title} Archive</span>
       </footer>

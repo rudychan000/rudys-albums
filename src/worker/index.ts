@@ -110,6 +110,31 @@ async function handleGetTags(): Promise<Response> {
   return jsonResponse({ tags: res.results ?? [] });
 }
 
+async function handleUpdateOrder(request: Request): Promise<Response> {
+  let body: { ids?: unknown };
+  try {
+    body = (await request.json()) as { ids?: unknown };
+  } catch {
+    return jsonResponse({ error: 'Invalid JSON body' }, 400);
+  }
+
+  if (!Array.isArray(body.ids) || body.ids.length === 0) {
+    return jsonResponse({ error: 'ids must be a non-empty array' }, 400);
+  }
+
+  const ids = body.ids.filter((id): id is string => typeof id === 'string' && id.length > 0);
+  if (ids.length !== body.ids.length) {
+    return jsonResponse({ error: 'All ids must be non-empty strings' }, 400);
+  }
+
+  const statements = ids.map((id, index) =>
+    env.DB.prepare('UPDATE albums SET sort_order = ? WHERE id = ?').bind(index, id),
+  );
+
+  await env.DB.batch(statements);
+  return jsonResponse({ ok: true, count: ids.length });
+}
+
 export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -117,6 +142,10 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/albums') {
       const tagSlug = url.searchParams.get('tag');
       return handleGetAlbums(tagSlug);
+    }
+
+    if (request.method === 'PUT' && url.pathname === '/api/albums/order') {
+      return handleUpdateOrder(request);
     }
 
     if (request.method === 'GET' && url.pathname === '/api/tags') {

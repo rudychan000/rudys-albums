@@ -5,9 +5,21 @@ interface HeaderProps {
   albumCount: number | null;
   theme: Theme;
   onToggleTheme: () => void;
+  isReordering: boolean;
+  isSavingOrder: boolean;
+  onToggleReorder: () => void;
+  canReorder: boolean;
 }
 
-export function Header({ albumCount, theme, onToggleTheme }: HeaderProps) {
+export function Header({
+  albumCount,
+  theme,
+  onToggleTheme,
+  isReordering,
+  isSavingOrder,
+  onToggleReorder,
+  canReorder,
+}: HeaderProps) {
   const formattedCount = albumCount === null ? '--' : String(albumCount).padStart(2, '0');
 
   return (
@@ -20,6 +32,30 @@ export function Header({ albumCount, theme, onToggleTheme }: HeaderProps) {
         >
           {formattedCount}
         </span>
+        {canReorder && (
+          <button
+            type="button"
+            className={`control-pill ${isReordering ? 'is-active' : ''}`}
+            onClick={onToggleReorder}
+            aria-pressed={isReordering}
+            aria-label={isReordering ? 'Exit reorder mode' : 'Enter reorder mode'}
+          >
+            <svg
+              className="control-grid-icon"
+              width="9"
+              height="9"
+              viewBox="0 0 9 9"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="0" y="0" width="3.5" height="3.5" rx="0.6" />
+              <rect x="5.5" y="0" width="3.5" height="3.5" rx="0.6" />
+              <rect x="0" y="5.5" width="3.5" height="3.5" rx="0.6" />
+              <rect x="5.5" y="5.5" width="3.5" height="3.5" rx="0.6" />
+            </svg>
+            <span>{isReordering ? (isSavingOrder ? 'Saving' : 'Done') : 'Order'}</span>
+          </button>
+        )}
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>
